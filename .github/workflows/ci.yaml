@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.3
+      - name: helm lint
+        run: helm lint charts/kubelette
+      - name: helm template (defaults: Gateway API)
+        run: helm template test charts/kubelette
+      - name: helm template (fallback: Ingress)
+        run: helm template test charts/kubelette --set gatewayAPI.enabled=false --set ingress.enabled=true

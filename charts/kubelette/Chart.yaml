@@ -1,0 +1,10 @@
+apiVersion: v2
+name: kubelette
+description: A Kubernetes roulette table — 37 number pods, and the round-robin pick IS the spin.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: Thomas van Vugt
+annotations:
+  artifacthub.io/license: AGPL-3.0

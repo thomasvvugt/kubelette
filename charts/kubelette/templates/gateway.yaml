@@ -1,0 +1,24 @@
+{{- if .Values.gatewayAPI.enabled }}
+{{/*
+Gateway API Gateway. Provider-neutral: whatever controller owns
+.Values.gatewayAPI.className programs it. Cluster-side prerequisite (one-time,
+not chart-managed): the controller must have the KubernetesGateway provider
+enabled, e.g. the traefik addon with --providers.kubernetesgateway=true.
+*/}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ include "kubelette.fullname" . }}
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+spec:
+  gatewayClassName: {{ .Values.gatewayAPI.className }}
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      hostname: {{ .Values.domain }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+{{- end }}

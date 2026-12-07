@@ -1,0 +1,27 @@
+wheel:
+  # Number of table pods. Pod ordinal 0..size-1 IS the roulette number.
+  # Pods answer {"number": <ordinal>} only; the web UI derives pocket color.
+  size: 37
+  image: nginx:1.27-alpine
+
+# Public hostname routed to the wheel UI.
+domain: kubelette.minikube.local
+
+# Primary exposure: Gateway API (Gateway + HTTPRoute).
+gatewayAPI:
+  enabled: true
+  className: traefik
+
+# Fallback exposure: classic Ingress (nginx). Enable instead of Gateway API
+# when no Gateway API implementation is available:
+#   helm upgrade ... --set gatewayAPI.enabled=false --set ingress.enabled=true
+ingress:
+  enabled: false
+  className: nginx
+
+# AI-native extras. Requires kagent (kagent.dev) to be installed on the cluster;
+# the chart deploys fully with this flag off.
+agent:
+  kagent:
+    enabled: false
+    namespace: kagent

@@ -1,0 +1,98 @@
+{{/*
+One pod per roulette number. The pod ordinal IS the number: `table-0` is the zero,
+`table-27` answers 27. A postStart hook stamps each pod's own index document
+(`/usr/share/nginx/html/index.html`) with {"number":<ordinal>} — nothing else,
+keeping the pods' payload and networking minimal; the web UI derives the color
+and does all rendering. The HTTPRoute rewrites `/api/*` to `/`, and nginx
+serves that document as the pod's identity. The Service load-balances across
+all pods; the per-connection backend pick is therefore the spin result.
+*/}}
+---
+{{/*
+The spin happens per TCP CONNECTION (kube-proxy/Cilium pick a backend when a
+connection is established). Keep-alive connection reuse would pin every
+request of a browser session to one pod, so the table pods send
+`Connection: close` and disable keep-alive: each request reconnects and is
+re-balanced. `no-store` stops browsers from heuristically caching /api.
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubelette.fullname" . }}-table-nginx-conf
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+    app.kubernetes.io/component: table
+data:
+  default.conf: |-
+    server {
+        listen       80;
+        listen  [::]:80;
+        server_name  _;
+        keepalive_timeout  0;
+        add_header Cache-Control "no-store" always;
+        root  /usr/share/nginx/html;
+        index index.html;
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "kubelette.fullname" . }}-table
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+    app.kubernetes.io/component: table
+spec:
+  serviceName: {{ include "kubelette.fullname" . }}-table
+  replicas: {{ .Values.wheel.size }}
+  # Pods are independent identities (no ordering constraint); roll them all at once.
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 0
+      maxUnavailable: "100%"
+  selector:
+    matchLabels:
+      {{- include "kubelette.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: table
+  template:
+    metadata:
+      labels:
+        {{- include "kubelette.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: table
+    spec:
+      containers:
+        - name: table
+          image: {{ .Values.wheel.image }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - >-
+                    n=${POD_NAME##*-};
+                    echo '{"number":'$n'}' > /usr/share/nginx/html/index.html
+          resources: {}
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: {{ include "kubelette.fullname" . }}-table-nginx-conf

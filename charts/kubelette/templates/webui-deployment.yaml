@@ -1,0 +1,115 @@
+{{/*
+Single-replica web UI served by stock nginx, with index.html injected
+straight from the chart (files/webui/index.html) via a ConfigMap volume.
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubelette.fullname" . }}-webui-html
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+    app.kubernetes.io/component: webui
+data:
+  index.html: |-
+{{ .Files.Get "files/webui/index.html" | indent 4 }}
+  favicon.svg: |-
+{{ .Files.Get "files/webui/favicons/favicon.svg" | indent 4 }}
+  safari-pinned-tab.svg: |-
+{{ .Files.Get "files/webui/favicons/safari-pinned-tab.svg" | indent 4 }}
+  site.webmanifest: |-
+{{ .Files.Get "files/webui/favicons/site.webmanifest" | indent 4 }}
+  browserconfig.xml: |-
+{{ .Files.Get "files/webui/favicons/browserconfig.xml" | indent 4 }}
+binaryData:
+  favicon.ico: {{ .Files.Get "files/webui/favicons/favicon.ico" | b64enc }}
+  favicon-16x16.png: {{ .Files.Get "files/webui/favicons/favicon-16x16.png" | b64enc }}
+  favicon-32x32.png: {{ .Files.Get "files/webui/favicons/favicon-32x32.png" | b64enc }}
+  favicon-48x48.png: {{ .Files.Get "files/webui/favicons/favicon-48x48.png" | b64enc }}
+  favicon-96x96.png: {{ .Files.Get "files/webui/favicons/favicon-96x96.png" | b64enc }}
+  apple-touch-icon.png: {{ .Files.Get "files/webui/favicons/apple-touch-icon.png" | b64enc }}
+  android-chrome-192x192.png: {{ .Files.Get "files/webui/favicons/android-chrome-192x192.png" | b64enc }}
+  android-chrome-512x512.png: {{ .Files.Get "files/webui/favicons/android-chrome-512x512.png" | b64enc }}
+  android-chrome-512x512-maskable.png: {{ .Files.Get "files/webui/favicons/android-chrome-512x512-maskable.png" | b64enc }}
+  mstile-70x70.png: {{ .Files.Get "files/webui/favicons/mstile-70x70.png" | b64enc }}
+  mstile-150x150.png: {{ .Files.Get "files/webui/favicons/mstile-150x150.png" | b64enc }}
+  mstile-310x150.png: {{ .Files.Get "files/webui/favicons/mstile-310x150.png" | b64enc }}
+  mstile-310x310.png: {{ .Files.Get "files/webui/favicons/mstile-310x310.png" | b64enc }}
+---
+{{/*
+The webui volume only ever serves HTML, icons and manifests, so the MIME
+map is spelled out here (nginx's webmanifest entry cannot be relied on).
+Keep-alive stays on for the UI itself; only the table pods force
+Connection: close for the per-connection load-balancing trick.
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubelette.fullname" . }}-webui-nginx-conf
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+    app.kubernetes.io/component: webui
+data:
+  default.conf: |-
+    server {
+        listen       80;
+        listen  [::]:80;
+        server_name  _;
+        add_header Cache-Control "no-store" always;
+        root  /usr/share/nginx/html;
+        index index.html;
+        types {
+            text/html                  html htm;
+            image/png                  png;
+            image/x-icon               ico;
+            image/svg+xml              svg svgz;
+            application/manifest+json  webmanifest;
+            text/xml                   xml;
+        }
+        default_type application/octet-stream;
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "kubelette.fullname" . }}-webui
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+    app.kubernetes.io/component: webui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "kubelette.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: webui
+  template:
+    metadata:
+      labels:
+        {{- include "kubelette.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: webui
+    spec:
+      containers:
+        - name: webui
+          image: {{ .Values.wheel.image }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+          resources: {}
+      volumes:
+        - name: html
+          configMap:
+            name: {{ include "kubelette.fullname" . }}-webui-html
+        - name: nginx-conf
+          configMap:
+            name: {{ include "kubelette.fullname" . }}-webui-nginx-conf

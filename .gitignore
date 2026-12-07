@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+.idea/
+.vscode/
+
+# Local charts packaging
+*.tgz
+charts/*/charts/*.tgz
+
+# Test/local output
+/roulette-values*.yaml
+dist/

@@ -1,0 +1,40 @@
+{{- if .Values.gatewayAPI.enabled }}
+{{/*
+Route table traffic to the wheel. `/api` hits the table Service with a prefix
+rewrite to `/` — the route forwards the ORIGINAL path (`/api/`), which nginx
+would 404, so the rewrite is what makes the pods' index.json resolvable.
+Everything else goes to the web UI.
+*/}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ include "kubelette.fullname" . }}
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ include "kubelette.fullname" . }}
+  hostnames:
+    - {{ .Values.domain }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      backendRefs:
+        - name: {{ include "kubelette.fullname" . }}-table
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ include "kubelette.fullname" . }}-webui
+          port: 80
+{{- end }}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Kubelette</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#22c55e">
+<meta name="theme-color" content="#0b100f">
+<meta name="msapplication-TileColor" content="#0b100f">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<style>
+:root{color-scheme:dark;--bg:#0b100f;--panel:#131c19;--line:#26342e;--muted:#93a69c;--text:#f4f3e9;--gold:#e5c689;--green:#9ee3b8}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#19352a 0%,#101b17 35%,#0b100f 72%);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}button,select{font:inherit}button{cursor:pointer}button:disabled,select:disabled{cursor:not-allowed}.shell{width:min(100%,760px)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:39px;height:39px;border:1px solid #78643e;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:#292719}.mark svg{width:25px;height:25px}.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:700;color:var(--muted);text-transform:uppercase}h1{font-size:23px;letter-spacing:-.04em;line-height:1.15;margin:1px 0 0;font-weight:650}.demo{border:1px solid #3b4b42;border-radius:999px;color:#b8c5bb;padding:6px 11px;font-size:10px;letter-spacing:.07em;white-space:nowrap;display:flex;align-items:center;gap:7px}.demo::before{content:"";width:6px;height:6px;border-radius:50%;background:#a9d8b8}.panel{background:linear-gradient(155deg,#1b2822,#111a16 70%);border:1px solid #334239;border-radius:26px;padding:20px 26px 18px;box-shadow:0 28px 90px #0007,inset 0 1px 0 #ffffff08;overflow:hidden}.controls{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.field{width:min(100%,310px)}label{display:block;color:#b4c3b9;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}.select-wrap{position:relative}select{appearance:none;width:100%;height:47px;color:var(--text);background:#0d1712;border:1px solid #42564a;border-radius:11px;padding:0 40px 0 13px;outline:none;font-weight:600;transition:border-color .2s,box-shadow .2s}select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}select:disabled{opacity:.6}.chevron{pointer-events:none;position:absolute;right:13px;top:17px;width:10px;height:10px;border-right:2px solid #aebfb4;border-bottom:2px solid #aebfb4;transform:rotate(45deg)}.status{display:flex;align-items:center;gap:9px;min-height:47px;padding:5px 0;text-align:right}.status-text{font-size:12px;color:var(--muted);line-height:1.35}.status-text strong{display:block;color:#eef4ee;font-size:14px;font-weight:600}.result{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;border:1px solid #42564a;background:#202d25;font-size:22px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;transition:background .3s,border .3s,transform .3s}.result.red{background:#a7373d;border-color:#e66a6d}.result.black{background:#222a2c;border-color:#758382}.result.green{background:#23694a;border-color:#74d7a2}.result.hit{animation:hit .5s ease-out}@keyframes hit{0%{transform:scale(.8)}55%{transform:scale(1.13)}100%{transform:scale(1)}}.stage{position:relative;display:grid;place-items:center;isolation:isolate;margin:3px auto 0;width:min(100%,510px);aspect-ratio:1}.stage::before{content:"";position:absolute;inset:10%;border-radius:50%;background:#000;filter:blur(32px);opacity:.66;z-index:-1;transform:translateY(12px)}#wheel{width:100%;height:auto;overflow:visible;display:block;touch-action:none;user-select:none;-webkit-user-select:none}.number{font-weight:750;fill:#fff9e8;font-size:15px;pointer-events:none;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}.pocket,.number-cell{stroke:#d9bd7a;stroke-opacity:.66;stroke-width:.8;stroke-linejoin:round}.ball-grab{cursor:grab;outline:none}.ball-grab:focus-visible .ball-ring{stroke:#fff;stroke-width:2}.ball-grab.dragging{cursor:grabbing}.ball-grab.locked{cursor:not-allowed}.ball-grab.spinning{cursor:default;pointer-events:none}.ball-ring{fill:none;stroke:#e6d5aa;stroke-width:1;opacity:0;transition:opacity .2s}.ball-grab:not(.locked):not(.spinning):hover .ball-ring,.ball-grab.dragging .ball-ring,.ball-grab:focus-visible .ball-ring{opacity:.7}.ball-glow{opacity:.45}.ball-grab:not(.locked):not(.spinning):hover .ball-glow{opacity:.9}.winner{stroke:#fff0b0;stroke-width:2.5;filter:url(#winGlow)}.actions{display:grid;gap:9px;max-width:390px;margin:0 auto;text-align:center}.spin{width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #e8cc91;border-radius:13px;background:linear-gradient(180deg,#f3d9a2,#d7b373);color:#292114;font-weight:800;letter-spacing:.035em;box-shadow:0 5px 18px #b58b3d25,inset 0 1px 0 #fff8;transition:transform .18s,filter .18s,box-shadow .18s}.spin:not(:disabled):hover{filter:brightness(1.09);box-shadow:0 6px 25px #e6bf6750;transform:translateY(-1px)}.spin:not(:disabled):active{transform:translateY(1px)}.spin:disabled{background:#25342b;border-color:#35483b;color:#829388;box-shadow:none}.spin svg{width:19px;height:19px}.spin.busy svg{animation:rotate 1s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.hint{color:var(--muted);font-size:12px;min-height:18px;margin:0}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #2a3930;padding-top:12px;margin-top:16px;color:#82958a;font-size:11px}.footer span:first-child{display:flex;gap:10px;align-items:center}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.dot.red{background:#c75456}.dot.black{background:#758080}.dot.green{background:#48a974}.wheel-caption{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:9px;letter-spacing:.18em;color:#9fae9a;text-transform:uppercase;opacity:.65}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:520px){body{padding:12px;place-items:start center}.panel{padding:15px 14px 14px;border-radius:20px}.status-text{display:none}.stage{margin:12px auto 6px}.demo{font-size:9px;padding:5px 8px}h1{font-size:20px}.mark{width:33px;height:33px}.footer{font-size:10px}.spin{height:48px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important}}
+
+/* shadcn-inspired theme tokens; standalone HTML equivalents of Card, Badge and Button. */
+:root{--background:#09090b;--foreground:#fafafa;--card:#111113;--border:#27272a;--muted-foreground:#a1a1aa;--primary:#fafafa;--radius:.75rem}
+body{background:radial-gradient(ellipse at 36% 0%,#202523 0%,#09090b 57%);display:block;padding:28px 24px;color:var(--foreground)}.shell{width:min(1120px,100%);margin:0 auto}.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}.panel,.agent-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px #0003}.panel{padding:24px}.mark{background:#18181b;color:#e4e4e7;border-color:#3f3f46}.demo{border-color:#3f3f46;color:#d4d4d8}.eyebrow,label,.hint,.footer,.status-text{color:var(--muted-foreground)}select{background:#18181b;border-color:#3f3f46;border-radius:8px}.spin{background:var(--primary);border-color:#fff;color:#18181b;border-radius:8px;box-shadow:none}.spin:not(:disabled):hover{background:#e4e4e7;box-shadow:none}.spin:disabled{background:#27272a;color:#71717a;border-color:#27272a}.stage{width:min(100%,470px)}.footer{border-color:var(--border)}.agent-card{padding:20px}.agent-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.agent-head h2{margin:0;font-size:16px;letter-spacing:-.02em}.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #3f3f46;background:#18181b;padding:4px 8px;border-radius:7px;font-size:10px;font-weight:600;color:#d4d4d8}.agent-desc{font-size:13px;color:#a1a1aa;margin:8px 0 18px}.agent-content{border-top:1px solid var(--border);padding-top:16px}.agent-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#fafafa;padding:7px 12px;font-weight:550;font-size:12px;transition:background .15s}.agent-button:hover{background:#27272a}.agent-button:disabled{opacity:.45;cursor:not-allowed}.agent-button.primary{background:#fafafa;color:#18181b;border-color:#fafafa}.agent-button.primary:hover{background:#e4e4e7}.agent-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.agent-message{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;color:#e4e4e7}.agent-message.user{background:#27272a;padding:10px 12px;border-radius:10px;margin-left:20px}.tool-card{background:#09090b;border:1px solid #27272a;border-radius:10px;padding:12px;margin:12px 0}.tool-card code{font-size:12px;color:#d4d4d8;white-space:pre-wrap;overflow-wrap:anywhere}.tool-card strong{font-size:12px;display:block;margin-bottom:8px}.agent-note{font-size:11px;color:#a1a1aa;line-height:1.55;margin-top:16px}.agent-note a{color:#d4d4d8}.agent-divider{border:none;border-top:1px solid var(--border);margin:18px 0}.history{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}.history span{border-radius:6px;background:#27272a;padding:3px 9px;font-size:13px;font-weight:650}.history .red{background:#8c3038}.history .green{background:#226547}.history .black{background:#27272a}.history-empty{color:#a1a1aa;font-size:12px}.sdk-error{color:#a1a1aa;font-size:12px}.agent-title{font-size:12px;color:#a1a1aa;margin:0 0 10px}.agent-status{font-size:11px;color:#a1a1aa;margin-top:8px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.shell{max-width:680px}}@media(max-width:520px){body{padding:14px}.panel,.agent-card{padding:15px}.stage{margin:8px auto}}
+
+/* kubelette integration: agent console removed — single-panel studio,
+   result decided by the table Service (random pod), not by this page. */
+.shell{max-width:760px}
+.workspace{grid-template-columns:minmax(0,1fr)}
+.controls .status{margin-left:auto}
+.history-block{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.history-block h3{margin-top:0}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2" fill="currentColor"/><path d="M16 3v5m0 16v5M3 16h5m16 0h5M7 7l4 4m10 10 4 4M7 25l4-4M21 11l4-4"/></svg></div><div><h1>Kubelette</h1></div></div></header>
+<div class="workspace"><section class="panel" aria-label="Roulette wheel">
+<div class="controls"><div class="status"><div class="status-text"><span id="statusLabel">Wheel status</span><strong id="statusText">Ready</strong></div><div class="result" id="result" aria-hidden="true">–</div></div></div>
+<div class="stage">
+<svg id="wheel" viewBox="0 0 600 600" role="group" aria-label="European single-zero roulette wheel with draggable ball">
+<defs>
+<radialGradient id="wood" cx="45%" cy="36%" r="72%"><stop stop-color="#b87b4c"/><stop offset=".42" stop-color="#6c3826"/><stop offset=".72" stop-color="#48261c"/><stop offset=".91" stop-color="#a1623b"/><stop offset="1" stop-color="#24140e"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#513c25"/><stop offset=".18" stop-color="#edce8f"/><stop offset=".36" stop-color="#a17a43"/><stop offset=".55" stop-color="#f3dca2"/><stop offset=".78" stop-color="#735331"/><stop offset="1" stop-color="#d7b578"/></linearGradient>
+<radialGradient id="track"><stop offset=".83" stop-color="#101815"/><stop offset=".91" stop-color="#4d3222"/><stop offset=".96" stop-color="#191d16"/><stop offset="1" stop-color="#806144"/></radialGradient>
+<radialGradient id="center"><stop stop-color="#43594b"/><stop offset=".48" stop-color="#20382c"/><stop offset=".81" stop-color="#10251d"/><stop offset="1" stop-color="#091711"/></radialGradient>
+<radialGradient id="hub" cx="32%" cy="25%"><stop stop-color="#fff1bb"/><stop offset=".24" stop-color="#d4b377"/><stop offset=".66" stop-color="#7c592f"/><stop offset="1" stop-color="#36271a"/></radialGradient>
+<radialGradient id="ballFill" cx="30%" cy="24%" r="80%"><stop stop-color="#fff"/><stop offset=".38" stop-color="#fff9e5"/><stop offset=".76" stop-color="#d5c7aa"/><stop offset="1" stop-color="#8d806c"/></radialGradient>
+<filter id="ballShadow" x="-100%" y="-100%" width="300%" height="300%"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".8"/></filter>
+<filter id="winGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="vignette"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".33"/></radialGradient>
+</defs>
+<circle cx="300" cy="300" r="286" fill="#080d0a" stroke="#000" stroke-width="2"/><circle cx="300" cy="300" r="281" fill="url(#wood)" stroke="#b58250" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="274" fill="none" stroke="#f2c689" stroke-opacity=".38" stroke-width="1"/><circle cx="300" cy="300" r="269" fill="none" stroke="#2b1711" stroke-width="3"/><circle cx="300" cy="300" r="265" fill="url(#track)" stroke="url(#metal)" stroke-width="2"/>
+<circle cx="300" cy="300" r="255" fill="none" stroke="#cfac6d" stroke-opacity=".24" stroke-width="1"/><circle cx="300" cy="300" r="246" fill="#111c16" stroke="#d7b779" stroke-width="1.7"/>
+<g id="rotor"><circle cx="300" cy="300" r="242" fill="#161915"/><g id="pockets"></g><g id="numbers"></g><circle cx="300" cy="300" r="176" fill="url(#center)" stroke="url(#metal)" stroke-width="5"/><circle cx="300" cy="300" r="166" fill="none" stroke="#c4a574" stroke-opacity=".45" stroke-width="1"/><circle cx="300" cy="300" r="155" fill="none" stroke="#86ac94" stroke-opacity=".17" stroke-width="1"/><g id="spokes"></g><circle cx="300" cy="300" r="109" fill="none" stroke="#c8ae77" stroke-opacity=".25" stroke-width="1"/><circle cx="300" cy="300" r="100" fill="none" stroke="#08140e" stroke-width="2"/><circle cx="300" cy="300" r="64" fill="#18281e" stroke="#ad935f" stroke-width="1.5"/><circle cx="300" cy="300" r="56" fill="url(#hub)" stroke="#f7d99d" stroke-width="1"/><circle cx="300" cy="300" r="47" fill="none" stroke="#654727" stroke-width="1.3"/><path d="M300 264L309 290 336 300 309 310 300 336 291 310 264 300 291 290Z" fill="#f2d89e" opacity=".8" stroke="#775530"/><circle cx="300" cy="300" r="15" fill="url(#hub)" stroke="#f4d899" stroke-width="1.5"/><circle cx="296" cy="295" r="4" fill="#fff1c5" opacity=".65"/></g>
+<circle cx="300" cy="300" r="242" fill="none" stroke="url(#metal)" stroke-width="2.5"/><circle cx="300" cy="300" r="213" fill="none" stroke="#d7b779" stroke-opacity=".82" stroke-width="1.3"/>
+<g id="deflectors" fill="url(#metal)" opacity=".85"></g>
+<circle cx="300" cy="300" r="281" fill="url(#vignette)" pointer-events="none"/>
+<g id="ball" class="ball-grab" tabindex="0" role="button" aria-label="Drag or press Enter to launch the roulette ball"><circle r="24" fill="transparent"/><circle class="ball-ring" r="19" stroke-dasharray="3 4"/><circle class="ball-glow" r="12" fill="#ffe8a0" opacity=".3"/><circle r="8.5" fill="url(#ballFill)" stroke="#fff0cb" stroke-width=".6" filter="url(#ballShadow)"/><circle cx="-2.8" cy="-3.1" r="2.3" fill="#fff" opacity=".9"/></g>
+</svg></div>
+<div class="actions"><button id="spin" class="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.3-5.7L21 8M21 3v5h-5"/></svg><span id="spinText">Spin wheel</span></button><p class="hint" id="hint">Press Spin, or drag and release the ivory ball.</p></div>
+<div class="history-block"><h3 class="agent-title">Recent outcomes</h3><div id="history" class="history"><small class="history-empty">No spins yet.</small></div></div>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div></section></div></main>
+<script>
+'use strict';
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const color=n=>n===0?'green':reds.has(n)?'red':'black';
+const fill={green:'#23764f',red:'#a93237',black:'#22292a'}, inside={green:'#18573b',red:'#76252a',black:'#141b1c'};
+const step=360/37, wheel=$('wheel'), rotor=$('rotor'), ball=$('ball'), spin=$('spin'), result=$('result'), hint=$('hint');
+const mod=(n,m=360)=>((n%m)+m)%m, clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e;}
+function polar(r,a){const t=(a-90)*Math.PI/180;return [300+r*Math.cos(t),300+r*Math.sin(t)];}
+function sector(r1,r2,a,b){const p=polar(r2,a),q=polar(r2,b),s=polar(r1,b),t=polar(r1,a);return `M${p.join(',')} A${r2},${r2} 0 0 1 ${q.join(',')} L${s.join(',')} A${r1},${r1} 0 0 0 ${t.join(',')} Z`;}
+const pockets=new Map(), cells=new Map();
+order.forEach((n,i)=>{const a=i*step,b=a-step/2,c=a+step/2,k=color(n);const p=el('path',{d:sector(179,213,b,c),fill:inside[k],class:'pocket','data-number':n},$('pockets'));pockets.set(n,p);const cell=el('path',{d:sector(213,241,b,c),fill:fill[k],class:'number-cell','data-number':n},$('numbers'));cells.set(n,cell);const [x,y]=polar(227,a);const txt=el('text',{x,y,transform:`rotate(${a} ${x} ${y})`,class:'number'},$('numbers'));txt.textContent=n;});
+for(let i=0;i<8;i++){const a=i*45;const [x,y]=polar(251,a);el('path',{d:`M${x-4},${y} L${x},${y-7} ${x+4},${y} ${x},${y+7}Z`,transform:`rotate(${a} ${x} ${y})`},$('deflectors'));const [x1,y1]=polar(114,a),[x2,y2]=polar(153,a);el('path',{d:`M${x1} ${y1} L${x2} ${y2}`,stroke:'#b69b6b','stroke-opacity':'.19','stroke-width':'1.4'},$('spokes'));}
+let spinning=false, rotation=0, angle=37, radius=255, drag=null, lastWinner=null;
+let history=[];
+function positionBall(a,r){angle=a;radius=r;const [x,y]=polar(r,a);ball.setAttribute('transform',`translate(${x} ${y})`);}
+function rotateWheel(a){rotation=a;rotor.setAttribute('transform',`rotate(${a} 300 300)`);}
+function status(label,message){$('statusLabel').textContent=label;$('statusText').textContent=message;}
+function clearWinner(){if(lastWinner!==null){pockets.get(lastWinner).classList.remove('winner');cells.get(lastWinner).classList.remove('winner');lastWinner=null;}}
+function refresh(){spin.disabled=spinning;ball.classList.toggle('locked',spinning);ball.classList.toggle('spinning',spinning);ball.setAttribute('aria-disabled',String(spinning));$('spinText').textContent=spinning?'Spinning…':'Spin wheel';spin.classList.toggle('busy',spinning);}
+function record(outcome){history.unshift(outcome);history=history.slice(0,12);$('history').replaceChildren(...history.map(item=>{const node=document.createElement('span');node.className=item.color;node.textContent=item.number;return node;}));}
+function idle(){status('Wheel status','Ready · 37 pods behind one Service');hint.textContent='Press Spin, or drag and release the ivory ball.';}
+async function startSpin(launchAngle=angle){
+  if(spinning)return;
+  clearWinner();spinning=true;drag=null;ball.classList.remove('dragging');
+  result.className='result';result.textContent='…';status('Wheel status','In motion');hint.textContent='The ball is circling the wheel…';
+  $('live').textContent='Spinning — the table service is picking a pod.';
+  refresh();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const initialRot=mod(rotation);
+  const orbitDur=1200+Math.random()*800;                // brief circling while the API answers
+  let apiN=null, apiColor=null, apiErr=null;
+  fetch('/api/',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('table API '+r.status);return r.json();})
+    .then(j=>{if(!Number.isInteger(j.number)||j.number<0||j.number>36)throw new Error('table API returned an invalid number');apiN=j.number;apiColor=color(apiN);})
+    .catch(e=>{apiErr=e.message||'table API unreachable';});
+  // Continuous velocity-based animation. Rotor and ball decay exponentially
+  // and never stall while the table service is deciding. When the number is
+  // known (and the minimum spin elapsed), the landing continues from the
+  // LIVE position and velocity: ball and rotor share one arc-length velocity
+  // profile v(s)=vB*(1-s/A)^p — speed at handoff is exact, then decreases
+  // monotonically to zero, so re-acceleration is impossible. The WHEEL base
+  // settles first (T1) and stays where it stopped; the ball keeps rolling on
+  // the stationary wheel and drops in at T2 > T1. ~35% of landings bounce:
+  // the ball overshoots the pocket by a tile or so with a little hop and
+  // settles back into it. No sleeps anywhere.
+  const w0r=360, tauR=2.2, w0b=460, tauB=3.2, floorB=120, floorR=70;  // deg/s, seconds
+  const begin=performance.now(), startR=clamp(radius,180,255);
+  let R=initialRot, a=mod(launchAngle), r=startR, last=begin, mode='orbit', plan=null, tNow=0;
+  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+  function makePlan(){                                    // landing geometry from the live state
+    const vB=Math.max(floorB,w0b*Math.exp(-tNow/tauB)), wR=Math.max(floorR,w0r*Math.exp(-tNow/tauR));
+    const hopB=Math.random()<0.4;                         // ~40%: skip-hop onto the tile (never backward)
+    const hopH=hopB?5+Math.random()*4:0, hopW=2*step;     // hop height px, ~2 tiles wide
+    const a0=mod(angle), R0=mod(rotation), r0=radius;
+    // Two stages: the WHEEL base settles first (T1) and stays put; the ball
+    // keeps rolling on the stationary wheel and drops in at T2 > T1.
+    const Tt=1.5+Math.random()*0.9;                       // target ball ride (variation)
+    const T1=0.45*Tt, tauRot=0.45;                        // wheel rest time, decay constant
+    const Rend=mod(R0+wR*tauRot*(1-Math.exp(-T1/tauRot)));
+    const land=mod(order.indexOf(apiN)*step+Rend);
+    const base=mod(a0-land);
+    let k=Math.max(0,Math.round((vB*Tt/2-base)/360));
+    let A=base+360*k;
+    if(A<vB*0.35)A+=360;                                  // never a near-instant stop
+    const p=clamp(1-A/(vB*Tt),0.13,0.38);                 // monotone shape...
+    const T2=A/(vB*(1-p)), e=1/(1-p);                     // ...T2 from the arc: handoff stays C1
+    return {vB,wR,A,T2,e,T1,tauRot,hopH,hopW,a0,R0,r0,Rend,begin:performance.now(),land};
+  }
+  await new Promise(done=>{
+    function frame(now){
+      const dt=Math.min((now-last)/1000,.05);last=now;tNow=(now-begin)/1000;
+      if(apiErr){done();return;}
+      if(mode==='orbit'){
+        if(reduce){
+          if(apiN!==null){mode='land';plan={T2:0,Rend:mod(R),land:mod(order.indexOf(apiN)*step+R),A:1,S:0,delta:0,a0:0,r0:radius,vB:1,wR:1};}
+        }else{
+          R=mod(R+Math.max(floorR,w0r*Math.exp(-tNow/tauR))*dt);rotateWheel(R);
+          a=mod(a-Math.max(floorB,w0b*Math.exp(-tNow/tauB))*dt);
+          r=startR+(255-startR)*smooth(tNow/.6)-13*smooth((tNow-1.5)/3);
+          positionBall(a,r);
+          if(apiN!==null&&tNow*1000>=orbitDur){mode='land';plan=makePlan();}
+        }
+      }else{                                              // landing: shared arc-length profile
+        const x=plan.T2?clamp((now-plan.begin)/(plan.T2*1000),0,1):1;
+        if(plan.T2){
+          const u=plan.A*(1-Math.pow(1-x,plan.e));        // arc travelled (C1 at handoff: du/dt starts at vB)
+          const th=plan.a0-u;                             // always forward — never bounces back
+          const xr=clamp((now-plan.begin)/(plan.T1*1000),0,1);
+          rotateWheel(plan.R0+plan.wR*plan.tauRot*(1-Math.exp(-xr*plan.T1/plan.tauRot)));  // wheel rests early, stays put
+          let rr=plan.r0+(196.5-plan.r0)*smooth((u-.55*plan.A)/(.35*plan.A));
+          if(u>plan.A-plan.hopW){const w=(u-(plan.A-plan.hopW))/plan.hopW;   // skip onto the tile:
+            rr+=plan.hopH*Math.sin(Math.PI*w)+2.5*Math.sin(2*Math.PI*w)*(1-w);}              // hop, then rattle in
+          positionBall(mod(th),rr);
+        }
+        if(x>=1){done();return;}
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+  if(apiErr){                                           // pod never answered
+    spinning=false;result.className='result';result.textContent='!';
+    status('Table error',apiErr);hint.textContent='The table service did not answer. Try again.';
+    $('live').textContent='Spin failed: '+apiErr;refresh();return;
+  }
+  rotateWheel(plan.Rend);positionBall(plan.land,196.5);
+  lastWinner=apiN;pockets.get(apiN).classList.add('winner');cells.get(apiN).classList.add('winner');
+  spinning=false;
+  result.className=`result ${apiColor} hit`;result.textContent=apiN;
+  status('Result',`${apiN} · ${apiColor}`);
+  hint.textContent='Landed on the pod that answered. Spin again.';
+  const outcome={number:apiN,color:apiColor,durationMs:Math.round(performance.now()-begin)};
+  $('live').textContent=`Result: ${apiN}, ${apiColor}. Spin completed in ${(outcome.durationMs/1000).toFixed(2)} seconds.`;
+  record(outcome);refresh();
+  window.dispatchEvent(new CustomEvent('kubelette:complete',{detail:outcome}));
+}
+spin.addEventListener('click',()=>{if(radius<240)positionBall(angle,255);startSpin();});
+function coordinates(e){const p=wheel.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(wheel.getScreenCTM().inverse());const x=q.x-300,y=q.y-300;return {x:q.x,y:q.y,a:mod(Math.atan2(y,x)*180/Math.PI+90),r:Math.hypot(x,y)};}
+ball.addEventListener('pointerdown',e=>{if(spinning||e.button!==0)return;e.preventDefault();const p=coordinates(e);drag={id:e.pointerId,x:p.x,y:p.y,originalA:angle,originalR:radius,distance:0};ball.setPointerCapture(e.pointerId);ball.classList.add('dragging');hint.textContent='Release the ball to start the spin.';});
+ball.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const p=coordinates(e);drag.distance=Math.max(drag.distance,Math.hypot(p.x-drag.x,p.y-drag.y));positionBall(p.a,clamp(p.r,100,275));});
+function release(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ball.classList.remove('dragging');if(ball.hasPointerCapture(e.pointerId))ball.releasePointerCapture(e.pointerId);if(!cancel&&d.distance>=7){startSpin(angle);}else{positionBall(d.originalA,d.originalR);idle();}}
+ball.addEventListener('pointerup',e=>release(e));ball.addEventListener('pointercancel',e=>release(e,true));ball.addEventListener('lostpointercapture',e=>release(e,true));
+ball.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!spinning){if(radius<240)positionBall(angle,255);startSpin();}}});
+positionBall(angle,radius);refresh();idle();
+// Shared client tool boundary for agent integrations. The result always comes
+// from the table Service; this page only animates whatever pod answered.
+window.kubelette=Object.freeze({getState:()=>({spinning,lastWinner}),spinRoulette:()=>new Promise((resolve,reject)=>{if(spinning||drag)return reject(new Error('Wheel is busy.'));window.addEventListener('kubelette:complete',e=>resolve(e.detail),{once:true});spin.click();})});
+</script></body></html>

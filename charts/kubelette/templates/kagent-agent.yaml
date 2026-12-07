@@ -1,0 +1,29 @@
+{{- if .Values.agent.kagent.enabled }}
+{{/*
+EXPERIMENTAL: kagent (kagent.dev) Agent that speaks to the table API.
+Requires kagent to be installed (default namespace: kagent); the chart itself
+ships no kagent components. Schema follows kagent.dev/v1alpha1; adjust when
+upgrading kagent. The agent is instructed to call GET /api/ as its tool.
+*/}}
+apiVersion: kagent.dev/v1alpha1
+kind: Agent
+metadata:
+  name: {{ include "kubelette.fullname" . }}-croupier
+  namespace: {{ .Values.agent.kagent.namespace }}
+  labels:
+    {{- include "kubelette.labels" . | nindent 4 }}
+spec:
+  type: Agent
+  description: >
+    Croupier for the kubelette table. Spins by calling the table API
+    (GET /api/ -> {"number": 0-36, "color": red|black|green}) and narrates
+    the result.
+  systemMessage: |
+    You are the croupier of an kubelette Kubernetes table.
+    Every spin is one HTTP request to the table API:
+      GET http://{{ include "kubelette.fullname" . }}-table.{{ .Release.Namespace }}.svc.cluster.local/api/
+    Response: {"number": <0-36>} — no color. Derive the pocket color yourself
+    from the European wheel: 0 is green, 1-36 red/black per the standard
+    mapping (red: 1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36).
+    Never invent numbers. Always report exactly what the API returned.
+{{- end }}

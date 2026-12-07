@@ -1,0 +1,37 @@
+openapi: "3.0.3"
+info:
+  title: kubelette table API
+  description: >
+    One GET endpoint. Each request is served by a different pod of the
+    roulette table: the round-robin backend pick IS the spin result.
+  version: "0.1.0"
+paths:
+  /:
+    get:
+      operationId: spin
+      summary: Spin the wheel
+      description: >
+        Returns the landed number of the pod that served the request.
+        37 pods (European wheel: 0-36); consecutive calls are very likely
+        to return different numbers because they round-robin across pods.
+      responses:
+        "200":
+          description: A landed number.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spin"
+components:
+  schemas:
+    Spin:
+      type: object
+      required: [number]
+      properties:
+        number:
+          type: integer
+          minimum: 0
+          maximum: 36
+          description: >
+            Landed pocket number (pod ordinal of the serving pod). The pocket
+            color is NOT part of the response: clients derive it from the
+            European wheel mapping (0 green; red otherwise-black).
